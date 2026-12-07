@@ -21,7 +21,7 @@ import { useState } from 'react'
 
 function App() {
   const dispatch = useDispatch()
-  const[searchItem,setSearchItem]=useState("");
+  const [searchTerm, setSearchTerm] = useState("");
   const cart = useSelector((state) => state.cart.items)
   const navigate = useNavigate();
 
@@ -51,7 +51,7 @@ function App() {
   const total = subtotal - discount
 
   const filteredProducts = products.filter((item) =>
-    item.name.toLowerCase().includes(searchItem.toLowerCase())
+    item.name.toLowerCase().includes(searchTerm.toLowerCase())
   )
 
   const handleClearCart = () => {
@@ -87,7 +87,7 @@ function App() {
         type="text"
         placeholder="Search clothes..."
         value={searchItem}
-        onChange={(e) => setSearchItem(e.target.value)}
+        onChange={(e) => setSearchTerm(e.target.value)}
       />
 
       {isLoading && <p>Loading products...</p>}
@@ -109,7 +109,7 @@ function App() {
           </div>
         ))}
       </div>
-        {filteredProducts.length === 0 && (
+        {!isLoading && !error && filteredProducts.length === 0 && (
           <p>No products found.</p>
         )}
       <h2>Shopping Cart ({cart.length} items)</h2>
