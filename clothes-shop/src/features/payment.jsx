@@ -34,38 +34,32 @@ function Payment() {
   const total = subtotal - discount
 
   const handlePayment = (e) => {
-    e.preventDefault()
+  e.preventDefault()
 
-    if (cart.length === 0) {
-      alert('Your cart is empty!')
-      return
-    }
-
-    if (!customerName || !email || !address) {
-      alert('Please fill all customer details.')
-      return
-    }
-
-    const order = {
-      customerName,
-      email,
-      address,
-      paymentMethod,
-      products: cart,
-      subtotal,
-      discount,
-      total,
-      orderDate: new Date().toLocaleString(),
-    }
-
-    console.log('Order Details:', order)
-
-    alert('Order placed successfully!')
-
-    dispatch(clearCart())
-    navigate('/')
+  if (cart.length === 0) {
+    alert('Your cart is empty!')
+    return
   }
 
+  const order = {
+    orderId: 'ORD' + Date.now(),
+    customerName,
+    email,
+    address,
+    paymentMethod,
+    products: cart,
+    subtotal,
+    discount,
+    total,
+    orderDate: new Date().toLocaleString(),
+  }
+
+  dispatch(clearCart())
+
+  navigate('/bill', {
+    state: { order }
+  })
+}
   return (
     <div className="container">
 

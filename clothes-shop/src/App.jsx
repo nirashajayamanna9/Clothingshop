@@ -16,6 +16,7 @@ import './index.css'
 import Login from './component/login'
 import Register from './component/register'
 import Payment from './features/payment'
+import Bill from './features/bill'
 
 function App() {
   const dispatch = useDispatch()
@@ -59,6 +60,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/payment" element={<Payment />} />
+        <Route path="/bill" element={<Bill />} />
 
         <Route path="/" element={
     <div className="container">
