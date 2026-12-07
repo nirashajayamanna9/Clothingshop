@@ -1,8 +1,9 @@
 import {
-  BrowserRouter,
+  
   Routes,
   Route,
-  Link
+  Link,
+  useNavigate
 } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import {
@@ -14,11 +15,13 @@ import { useGetProductsQuery } from './features/productApi'
 import './index.css'
 import Login from './component/login'
 import Register from './component/register'
+import Payment from './features/payment'
 
 function App() {
   const dispatch = useDispatch()
 
   const cart = useSelector((state) => state.cart.items)
+  const navigate = useNavigate();
 
   const {
     data: products = [],
@@ -50,11 +53,12 @@ function App() {
   }
 
   return (
-     <BrowserRouter>
+    
       <Routes>
 
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/payment" element={<Payment />} />
 
         <Route path="/" element={
     <div className="container">
@@ -147,7 +151,9 @@ function App() {
         <h2>
           Total: Rs. {total.toLocaleString()}
         </h2>
-
+        <button onClick={() => navigate('/payment')}>
+          Proceed to Payment
+        </button>
         <button onClick={handleClearCart}>
           Clear Cart
         </button>
@@ -156,7 +162,7 @@ function App() {
        } />
 
       </Routes>
-    </BrowserRouter>
+    
 
   )
 }
