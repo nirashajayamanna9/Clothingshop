@@ -69,7 +69,7 @@ function Payment() {
   return (
     <div className="container">
 
-      <h1>Payment Details</h1>
+      <h1>Clothes Shop - Payment Details</h1>
 
       <Link to="/">
         <button type="button">Back to Shopping</button>
