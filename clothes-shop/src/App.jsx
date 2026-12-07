@@ -31,7 +31,7 @@ function App() {
     return total + (Number(item.price) || 0)
   }, 0)
 
-  // Every 3rd item gets 50% OFF
+  
   const discount = cart.reduce((total, item, index) => {
     const price = Number(item.price) || 0
 
