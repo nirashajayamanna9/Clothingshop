@@ -86,7 +86,7 @@ function App() {
       <input
         type="text"
         placeholder="Search clothes..."
-        value={searchItem}
+        value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
       />
 
