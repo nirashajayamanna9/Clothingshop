@@ -17,10 +17,11 @@ import Login from './component/login'
 import Register from './component/register'
 import Payment from './features/payment'
 import Bill from './features/bill'
+import { useState } from 'react'
 
 function App() {
   const dispatch = useDispatch()
-
+  const [searchTerm, setSearchTerm] = useState("");
   const cart = useSelector((state) => state.cart.items)
   const navigate = useNavigate();
 
@@ -48,6 +49,10 @@ function App() {
 
   // Final total
   const total = subtotal - discount
+
+  const filteredProducts = products.filter((item) =>
+    item.name.toLowerCase().includes(searchTerm.toLowerCase())
+  )
 
   const handleClearCart = () => {
     dispatch(clearCart())
@@ -78,12 +83,19 @@ function App() {
 
       <h2>Available Clothes</h2>
 
+      <input
+        type="text"
+        placeholder="Search clothes..."
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
+      />
+
       {isLoading && <p>Loading products...</p>}
 
       {error && <p>Unable to load products.</p>}
 
       <div className="products">
-        {products.map((item) => (
+        {filteredProducts.map((item) => (
           <div className="product" key={item.id}>
             <h3>{item.name}</h3>
 
@@ -97,7 +109,9 @@ function App() {
           </div>
         ))}
       </div>
-
+        {!isLoading && !error && filteredProducts.length === 0 && (
+          <p>No products found.</p>
+        )}
       <h2>Shopping Cart ({cart.length} items)</h2>
 
       {cart.length === 0 && <p>Your cart is empty.</p>}
